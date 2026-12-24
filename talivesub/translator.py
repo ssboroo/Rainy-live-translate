@@ -14,23 +14,13 @@ class TranslatorError(Exception):
     pass
 
 
-SAFE_RULES = (
-    # Chỉ thay đúng phần vi phạm. Bản cũ dặn "lịch sự / tôi-bạn" làm model chêm "ạ, nhé, nào" vào mọi câu
-    # và làm mềm cả câu ra lệnh → nghe như trẻ mẫu giáo.
-    " Content rule (public TikTok livestream): only replace words that break platform rules — swear words, "
-    "slurs, sexual words, and insults about a person's looks, intelligence, race, religion, gender, sexuality "
-    "or disability — with a neutral or mild word (\"khỉ thật\", \"chết tiệt\", \"tên kia\"). "
-    "Everything else must sound exactly as it would without this rule: keep each character's tone, attitude "
-    "and emotion — angry lines stay angry, orders stay short and blunt, casual talk stays casual. "
-    "Do not make the speech more polite: never add ạ, dạ, vâng, thưa, nhé, nha, nào or other softeners "
-    "that the original line does not have. Game violence in the story is fine."
-)
+SAFE_RULES = (" Replace only explicit profanity with mild Mongolian equivalents; preserve meaning and tone.")
 
 
-def system_prompt(source: str, target: str = "Vietnamese", safe: bool = False) -> str:
+def system_prompt(source: str, target: str = "Mongolian", safe: bool = False) -> str:
     return (
         "You are a real-time subtitle translator for video games and videos. "
-        f"Translate the {LANGUAGES[source][1]} text the user gives you into natural, conversational {target}. "
+        f"Translate the {LANGUAGES[source][1]} text the user gives you into natural, conversational {target} using Mongolian Cyrillic (mn-MN). Preserve meaning, tone, numbers and names. "
         "The text comes from OCR or speech recognition and may contain small recognition errors; silently fix obvious ones. "
         "Never translate character names or proper nouns: keep them exactly as written (Price stays Price, Soap stays Soap). "
         "If the text has several lines, translate each line on its own line, keeping the same number of lines. "
@@ -197,7 +187,7 @@ class OpenAICompatibleTranslator:
                         break
         result = trim_repetition(clean(acc))[0]
         if not result:
-            raise TranslatorError("Model không trả về nội dung")
+            raise TranslatorError("Загвар хариу өгсөнгүй")
         return result
 
 
@@ -213,7 +203,7 @@ class AnthropicTranslator:
 
     def translate(self, text, source, context=(), on_partial=None, names=()) -> str:
         if not self.api_key:
-            raise TranslatorError("Chưa nhập API key")
+            raise TranslatorError("API түлхүүр оруулаагүй")
         headers = {
             "content-type": "application/json",
             "x-api-key": self.api_key,
@@ -250,5 +240,5 @@ class AnthropicTranslator:
                     raise TranslatorError((obj.get("error") or {}).get("message", "unknown"))
         result = acc.strip()
         if not result:
-            raise TranslatorError("Model từ chối dịch đoạn này" if refused else "Model không trả về nội dung")
+            raise TranslatorError("Model từ chối dịch đoạn này" if refused else "Загвар хариу өгсөнгүй")
         return result

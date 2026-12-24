@@ -13,7 +13,7 @@ IS_WINDOWS = sys.platform == "win32"
 
 def config_dir() -> Path:
     base = os.environ.get("APPDATA") if IS_WINDOWS else None
-    d = Path(base) / "TA-LiveSub" if base else Path.home() / ".talivesub"
+    d = Path(base) / "Rainy-Live-Translate" if base else Path.home() / ".rainy-live-translate"
     d.mkdir(parents=True, exist_ok=True)
     return d
 
@@ -21,7 +21,7 @@ def config_dir() -> Path:
 def default_data_dir() -> Path:
     if env := os.environ.get("LIVESUB_DATA"):
         return Path(env)
-    return Path.home() / "TA-LiveSub Data"
+    return Path.home() / "Rainy Live Translate Data"
 
 
 @dataclass
@@ -110,7 +110,7 @@ class Settings:
         provider = provider or self.api_provider
         try:
             import keyring
-            return keyring.get_password("TA-LiveSub", f"apiKey.{provider}") or ""
+            return keyring.get_password("Rainy-Live-Translate", f"apiKey.{provider}") or ""
         except Exception:
             return ""
 
@@ -119,10 +119,10 @@ class Settings:
         try:
             import keyring
             if value:
-                keyring.set_password("TA-LiveSub", f"apiKey.{provider}", value)
+                keyring.set_password("Rainy-Live-Translate", f"apiKey.{provider}", value)
             else:
                 try:
-                    keyring.delete_password("TA-LiveSub", f"apiKey.{provider}")
+                    keyring.delete_password("Rainy-Live-Translate", f"apiKey.{provider}")
                 except Exception:
                     pass
         except Exception:
