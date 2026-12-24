@@ -4,15 +4,25 @@ No model is downloaded automatically.
 """
 from pathlib import Path
 import threading
+import os
 
 class MongolianCT2Translator:
     def __init__(self, model_dir):
         import ctranslate2
         import sentencepiece as spm
         root = Path(model_dir)
+        for filename in ("model.bin", "config.json", "source.model", "target.model"):
+            if not (root / filename).is_file():
+                raise FileNotFoundError(f"Загварын файл дутуу: {filename}")
+        device = os.environ.get("RAINY_CT2_DEVICE", "cpu")
+        if device not in ("cpu", "cuda"):
+            raise ValueError("CPU эсвэл CUDA сонгоно уу.")
+        precision = os.environ.get("RAINY_CT2_PRECISION", "float16" if device == "cuda" else "int8")
+        if precision not in ctranslate2.get_supported_compute_types(device):
+            raise ValueError(f"Төхөөрөмж {precision} горим дэмжихгүй.")
         self.source = spm.SentencePieceProcessor(model_file=str(root / "source.model"))
         self.target = spm.SentencePieceProcessor(model_file=str(root / "target.model"))
-        self.engine = ctranslate2.Translator(str(root), device="cpu", compute_type="int8")
+        self.engine = ctranslate2.Translator(str(root), device=device, compute_type=precision)
         self.lock = threading.Lock()
 
     def translate(self, text, source, context=(), on_partial=None, names=()):
