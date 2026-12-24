@@ -2,18 +2,18 @@
 from dataclasses import dataclass, field
 import time
 
-APP_NAME = "TA-LiveSub"
-VERSION = "3.1.1"
+APP_NAME = "RAINY LIVE TRANSLATE"
+VERSION = "0.1.0"
 
-MODES = {"ocr": "OCR màn hình", "audio": "Âm thanh"}
+MODES = {"ocr": "Дэлгэцийн бичвэр", "audio": "Дууны орчуулга"}
 
 # mã: (tên hiển thị, tên trong prompt, mã whisper)
 LANGUAGES = {
-    "en": ("Tiếng Anh", "English", "en"),
-    "ja": ("Tiếng Nhật", "Japanese", "ja"),
-    "zh-Hans": ("Tiếng Trung (giản thể)", "Simplified Chinese", "zh"),
-    "zh-Hant": ("Tiếng Trung (phồn thể)", "Traditional Chinese", "zh"),
-    "ko": ("Tiếng Hàn", "Korean", "ko"),
+    "en": ("Англи", "English", "en"),
+    "ja": ("Япон", "Japanese", "ja"),
+    "zh-Hans": ("Хятад (хялбаршуулсан)", "Simplified Chinese", "zh"),
+    "zh-Hant": ("Хятад (уламжлалт)", "Traditional Chinese", "zh"),
+    "ko": ("Солонгос", "Korean", "ko"),
 }
 
 SAMPLE_LINES = {
@@ -24,19 +24,18 @@ SAMPLE_LINES = {
     "ko": "안녕! 다음 임무 준비됐어?",
 }
 
-BACKENDS = {"local": "Model local", "api": "API"}
+BACKENDS = {"local": "Дотоод загвар", "api": "API"}
 
 # Xử lý phụ đề quét được: (tên, giải thích)
 SUBTITLE_ACTIONS = {
-    "translate": ("Dịch game", "Quét phụ đề tiếng nước ngoài, dịch sang tiếng Việt rồi đọc."),
-    "read": ("Đọc sub", "Game đã có Vietsub: đọc thẳng phụ đề, không dịch. Nhanh hơn nhiều và không sai nghĩa; "
-                        "không cần bật model dịch. Dùng OCR tiếng Việt có sẵn của Windows."),
-    "auto": ("Tự động", "Phụ đề là tiếng Việt thì đọc luôn, tiếng nước ngoài thì mới dịch."),
+    "translate": ("Монгол орчуулга", "Гадаад хэлний хадмалыг Монгол хэл рүү орчуулна."),
+    "read": ("Хадмал унших", "Эх бичвэрийг орчуулалгүй унших горим. Монгол OCR болон хоолой шаардлагатай."),
+    "auto": ("Автомат", "Хэлийг автоматаар ялгах горим; Монгол хэлний танилт хараахан бэлэн биш."),
 }
 
 # Bộ dịch local: (tên, địa chỉ mặc định, model mặc định, gợi ý)
 LOCAL_PROVIDERS = {
-    "builtin": ("Tích hợp sẵn", "http://127.0.0.1:8089/v1", "local", []),
+    "builtin": ("Суурилуулсан загвар", "http://127.0.0.1:8089/v1", "local", []),
     "lmstudio": ("LM Studio", "http://localhost:1234/v1", "", ["gemma-3-4b-it-qat", "google/gemma-4-12b-qat"]),
     "ollama": ("Ollama", "http://localhost:11434/v1", "gemma3:4b", ["gemma3:4b", "qwen2.5:7b", "gemma3:12b"]),
 }
@@ -49,10 +48,10 @@ API_PROVIDERS = {
                ["gemini-2.5-flash", "gemini-2.5-flash-lite"]),
     "deepseek": ("DeepSeek", "https://api.deepseek.com/v1", "deepseek-chat", ["deepseek-chat"]),
     "groq": ("Groq", "https://api.groq.com/openai/v1", "llama-3.3-70b-versatile", ["llama-3.3-70b-versatile"]),
-    "custom": ("Tuỳ chỉnh (OpenAI-compatible)", "", "", []),
+    "custom": ("Тусгай тохиргоо (OpenAI-compatible)", "", "", []),
 }
 
-SPEECH_ENGINES = {"windows": "Windows", "piper": "Neural nhanh", "vieneu": "Neural cao cấp"}
+SPEECH_ENGINES = {"windows": "Windows", "piper": "Хурдан хиймэл хоолой", "vieneu": "Өндөр чанартай хиймэл хоолой"}
 
 BACKLOG_POLICIES = {
     "speedUp": "Đọc hết câu, tự nhanh dần để theo kịp",
