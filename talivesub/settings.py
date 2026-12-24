@@ -147,6 +147,9 @@ class Settings:
             self.api_model = API_PROVIDERS[provider][2]
 
     def make_translator(self):
+        if self.backend == "local" and os.environ.get("RAINY_CT2_MODEL"):
+            from .mongolian_ct2 import MongolianCT2Translator
+            return MongolianCT2Translator(os.environ["RAINY_CT2_MODEL"])
         if self.backend == "local":
             if not self.local_model.strip():
                 raise TranslatorError("Chưa nhập tên model local")
